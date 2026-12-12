@@ -25,9 +25,9 @@
 .intro-ink, .intro-echo { display: none; }
 
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  [data-intro-opening] { --opening-time: 760ms; }
+  :is([data-intro-opening]:not([data-site-opening]), [data-site-opening="reveal"]) { --opening-time: 760ms; }
 
-  [data-intro-opening] .hero {
+  :is([data-intro-opening]:not([data-site-opening]), [data-site-opening="reveal"]) .hero {
     --opening-shift: clamp(8px, 2.1vw, 24px);
     --opening-red: #ff315d;
     --opening-cyan: #18c9ef;
@@ -35,7 +35,7 @@
     overflow: clip;
   }
 
-  [data-intro-opening] .intro-ink {
+  :is([data-intro-opening]:not([data-site-opening]), [data-site-opening="reveal"]) .intro-ink {
     position: absolute;
     z-index: -1;
     inset: 0;
@@ -66,13 +66,13 @@
       repeating-linear-gradient(-49deg, var(--opening-red) 0 2px, transparent 2px 9px) right 63% / 59% 1.5rem no-repeat;
   }
 
-  [data-intro-opening] .intro-headline { position: relative; isolation: isolate; }
+  :is([data-intro-opening]:not([data-site-opening]), [data-site-opening="reveal"]) .intro-headline { position: relative; isolation: isolate; }
 
-  [data-intro-opening] .intro-headline h1 {
+  :is([data-intro-opening]:not([data-site-opening]), [data-site-opening="reveal"]) .intro-headline h1 {
     animation: intro-tear-title var(--opening-time) steps(1, end) both;
   }
 
-  [data-intro-opening] .intro-echo {
+  :is([data-intro-opening]:not([data-site-opening]), [data-site-opening="reveal"]) .intro-echo {
     position: absolute;
     z-index: -1;
     inset: 0;
@@ -98,8 +98,8 @@
     color: var(--opening-cyan);
   }
 
-  [data-intro-opening] .hero p { animation: intro-caption-in var(--opening-time) ease-out both; }
-  [data-intro-opening] :is(.hero ~ .page-section, .site-footer):not(:focus-within) {
+  :is([data-intro-opening]:not([data-site-opening]), [data-site-opening="reveal"]) .hero p { animation: intro-caption-in var(--opening-time) ease-out both; }
+  :is([data-intro-opening]:not([data-site-opening]), [data-site-opening="reveal"]) :is(.hero ~ .page-section, .site-footer):not(:focus-within) {
     animation: intro-page-in var(--opening-time) ease-out both;
   }
 

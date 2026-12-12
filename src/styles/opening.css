@@ -1,0 +1,98 @@
+.site-opening { display: none; }
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html[data-site-opening='cover'] {
+    overflow: hidden;
+    background: #000;
+  }
+
+  [data-site-opening] .site-opening {
+    --opening-hold: 1900ms;
+    --opening-cyan: #22c9ed;
+    --opening-red: #ff365d;
+    --opening-violet: #725cff;
+    position: fixed;
+    z-index: 5;
+    inset: 0;
+    inline-size: 100vw;
+    display: grid;
+    place-items: center;
+    overflow: clip;
+    isolation: isolate;
+    background: #000;
+    animation: opening-exit 260ms var(--opening-hold) ease-in both;
+  }
+
+  .opening-mark {
+    position: relative;
+    inline-size: clamp(7.5rem, 21vmin, 11.5rem);
+    aspect-ratio: 1;
+  }
+
+  .opening-spider, .opening-mark::before, .opening-mark::after {
+    position: absolute;
+    inset: 0;
+    mask: var(--spider-mask);
+    content: '';
+  }
+
+  .opening-spider { z-index: 1; background: #fff; }
+
+  .opening-mark::before, .opening-mark::after {
+    animation: opening-color-slip var(--opening-hold) steps(1, end) both;
+  }
+
+  .opening-mark::before {
+    --slip: -13%;
+    --slice: inset(9% 0 29%);
+    background: var(--opening-red);
+  }
+
+  .opening-mark::after {
+    --slip: 13%;
+    --slice: inset(31% 0 8%);
+    background: var(--opening-cyan);
+  }
+
+  .opening-bands, .opening-bands::before, .opening-bands::after { position: absolute; inset: 0; }
+
+  .opening-bands::before, .opening-bands::after {
+    content: '';
+    animation: opening-band-slip var(--opening-hold) steps(1, end) both;
+  }
+
+  .opening-bands::before {
+    --band-slip: -14vw;
+    background:
+      repeating-linear-gradient(-50deg, var(--opening-violet) 0 1px, transparent 1px 7px) left 24% / 57% .8rem no-repeat,
+      linear-gradient(var(--opening-cyan), var(--opening-cyan)) right 43% / 69% .1rem no-repeat,
+      repeating-linear-gradient(90deg, var(--opening-violet) 0 13%, transparent 13% 19%) left 75% / 83% .24rem no-repeat;
+  }
+
+  .opening-bands::after {
+    --band-slip: 14vw;
+    background:
+      linear-gradient(var(--opening-red), var(--opening-red)) left 31% / 65% .14rem no-repeat,
+      repeating-linear-gradient(-50deg, var(--opening-red) 0 1px, transparent 1px 7px) right 63% / 63% 1.2rem no-repeat;
+  }
+
+  @keyframes opening-color-slip {
+    0%, 40% { opacity: .64; clip-path: none; transform: translateX(calc(var(--slip) * .25)); }
+    8%, 50% { opacity: .95; clip-path: var(--slice); transform: translateX(var(--slip)); }
+    15%, 57% { opacity: .8; clip-path: var(--slice); transform: translateX(calc(var(--slip) * -.65)); }
+    23%, 66% { opacity: .52; clip-path: none; transform: translateX(calc(var(--slip) * .3)); }
+    78% { opacity: .9; clip-path: var(--slice); transform: translateX(var(--slip)); }
+    86%, 100% { opacity: .4; clip-path: none; transform: translateX(calc(var(--slip) * .22)); }
+  }
+
+  @keyframes opening-band-slip {
+    0% { opacity: .22; transform: translateX(calc(var(--band-slip) * -.4)); }
+    25%, 66%, 88%, 100% { opacity: 0; }
+    8%, 50%, 78% { opacity: .56; transform: translateX(var(--band-slip)); }
+    15%, 57%, 84% { opacity: .3; transform: translateX(calc(var(--band-slip) * -.65)); }
+  }
+
+  @keyframes opening-exit {
+    to { opacity: 0; visibility: hidden; }
+  }
+}

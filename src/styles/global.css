@@ -15,6 +15,7 @@
   --selection-ink: #fff;
   --glitch-red: #ed394d;
   --glitch-blue: #248fff;
+  --spider-mask: url('../../assets/icons/spider.svg') center / auto 250% no-repeat;
   --wrap: 66rem;
   --side: clamp(1.125rem, 4.4vw, 3rem);
   font: 16px / 1.55 'Roboto Mono Variable', monospace;
@@ -254,7 +255,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.07; text-wrap: balance; }
   block-size: 2.125rem;
   background-color: currentColor;
   /* Crop the extra transparent space around the supplied spider. */
-  mask: url('../../assets/icons/spider.svg') center / auto 250% no-repeat;
+  mask: var(--spider-mask);
 }
 
 @media (forced-colors: active) {

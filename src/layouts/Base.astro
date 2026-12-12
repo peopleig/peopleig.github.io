@@ -2,17 +2,20 @@
 import '@fontsource-variable/roboto-mono/wght.css';
 import favicon from '../../assets/icons/favicon.svg?url';
 import '../styles/global.css';
+import '../styles/opening.css';
 import { contactEmail, socials } from '../content/portfolio';
 import { sitePath } from '../lib/paths';
 
 interface Props {
   title?: string;
   description?: string;
+  opening?: boolean;
 }
 
 const {
   title = 'Prachet Patel',
   description = 'Prachet Patel, a third-year CSE undergrad at IIT Roorkee. Projects, photography, and writing.',
+  opening = false,
 } = Astro.props;
 ---
 
@@ -22,6 +25,82 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
+    {opening && (
+      <script is:inline>
+        (() => {
+          const motion = matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)');
+          if (location.hash || !motion.matches) return;
+
+          const seenKey = 'portfolio-opening-seen';
+          const replayKey = 'portfolio-opening-replay';
+          const reloading = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+          const url = new URL(location.href);
+          const replayFromLink = url.searchParams.has('replay-intro');
+          if (replayFromLink) {
+            url.searchParams.delete('replay-intro');
+            history.replaceState(history.state, '', url);
+          }
+
+          let replayFromShortcut = false;
+          try {
+            const requestedAt = Number(sessionStorage.getItem(replayKey));
+            sessionStorage.removeItem(replayKey);
+            replayFromShortcut = reloading && requestedAt > 0 && Date.now() - requestedAt < 5000;
+          } catch {
+            // The replay link also works when storage is unavailable.
+          }
+
+          // Some browsers handle their reload shortcut before dispatching it to the page.
+          document.addEventListener('keydown', (event) => {
+            if (!(event.ctrlKey || event.metaKey) || !event.shiftKey || event.altKey || event.code !== 'KeyR' || event.repeat) return;
+            try {
+              sessionStorage.setItem(replayKey, String(Date.now()));
+            } catch {
+              // Let the browser reload normally.
+            }
+          });
+
+          let firstVisit = !reloading;
+          try {
+            firstVisit = localStorage.getItem(seenKey) === null;
+            if (firstVisit) localStorage.setItem(seenKey, '1');
+          } catch {
+            // Regular reloads still skip the splash when storage is unavailable.
+          }
+          if (!firstVisit && !replayFromShortcut && !replayFromLink) return;
+
+          const root = document.documentElement;
+          const listeners = new AbortController();
+          const options = { signal: listeners.signal };
+          const fallback = setTimeout(finish, 3500);
+
+          function finish() {
+            root.removeAttribute('data-site-opening');
+            root.removeAttribute('data-intro-opening');
+            clearTimeout(fallback);
+            listeners.abort();
+          }
+
+          document.addEventListener('animationstart', (event) => {
+            if (event.animationName === 'opening-exit') root.dataset.siteOpening = 'reveal';
+          }, options);
+          document.addEventListener('animationend', (event) => {
+            if (event.animationName === 'intro-ink-out' && root.dataset.siteOpening === 'reveal') finish();
+          }, options);
+          document.addEventListener('keydown', (event) => {
+            if (event.key === 'Tab' || event.key === 'Escape') finish();
+          }, options);
+          window.addEventListener('pageshow', (event) => {
+            if (event.persisted) finish();
+          }, options);
+          motion.addEventListener('change', (event) => {
+            if (!event.matches) finish();
+          }, options);
+
+          root.dataset.siteOpening = 'cover';
+        })();
+      </script>
+    )}
     <script is:inline>
       (() => {
         const root = document.documentElement;
@@ -109,6 +188,14 @@ const {
     <title>{title}</title>
   </head>
   <body>
+    {opening && (
+      <div class="site-opening" aria-hidden="true">
+        <div class="opening-bands"></div>
+        <div class="opening-mark">
+          <span class="opening-spider"></span>
+        </div>
+      </div>
+    )}
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-masthead" id="top">
       <div class="site-header wrap">
