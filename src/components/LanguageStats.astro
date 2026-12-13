@@ -1,0 +1,95 @@
+---
+import fallback from '../content/public-language-stats.json';
+import { languageColor } from '../lib/language-stats';
+
+const source = import.meta.env.PUBLIC_LANGUAGE_STATS_URL ?? 'https://raw.githubusercontent.com/peopleig/portfolio-v2/language-stats/language-stats.json';
+---
+
+<figure class="language-stats" data-language-stats={source} aria-labelledby="language-stats-title">
+  <figcaption class="language-stats-caption" id="language-stats-title" title="Share of code bytes reported by GitHub">
+    GitHub languages
+  </figcaption>
+  <div class="language-stats-bar" aria-hidden="true" data-language-bar>
+    {fallback.map(({ name, share }, index) => (
+      <span style={`background:${languageColor(name, index)}; inline-size:${share}%`}></span>
+    ))}
+  </div>
+  <ul class="language-stats-legend" role="list" data-language-legend>
+    {fallback.map(({ name, share }, index) => (
+      <li>
+        <span class="language-stats-dot" aria-hidden="true" style={`background:${languageColor(name, index)}`}></span>
+        <span>{name}</span>
+        <span class="language-stats-share">{share}%</span>
+      </li>
+    ))}
+  </ul>
+</figure>
+
+<style>
+  .language-stats { max-width: 60rem; margin-bottom: 1rem; }
+
+  .language-stats-caption {
+    margin-bottom: .55rem;
+    color: var(--ink);
+    font-size: .8rem;
+    font-weight: 600;
+  }
+
+  .language-stats-bar {
+    display: flex;
+    block-size: .55rem;
+    overflow: hidden;
+    border-radius: .3rem;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  .language-stats-bar span + span { box-shadow: inset 1px 0 var(--background); }
+
+  .language-stats-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.15rem;
+    margin: .65rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: .81rem;
+  }
+
+  .language-stats-legend li { display: inline-flex; align-items: center; gap: .35rem; }
+  .language-stats-dot { flex: none; inline-size: .55rem; block-size: .55rem; border-radius: 50%; }
+  .language-stats-share { color: var(--muted); font-variant-numeric: tabular-nums; }
+</style>
+
+<script>
+  import { isLanguageShareList, languageColor } from '../lib/language-stats';
+
+  const figure = document.querySelector<HTMLElement>('[data-language-stats]');
+  const source = figure?.dataset.languageStats;
+
+  if (figure && source) {
+    fetch(source, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(6000) })
+      .then((response) => response.ok ? response.json() : null)
+      .then((data: unknown) => {
+        if (!isLanguageShareList(data)) return;
+        const bar = figure.querySelector<HTMLElement>('[data-language-bar]')!;
+        const legend = figure.querySelector<HTMLElement>('[data-language-legend]')!;
+        const segments = data.map(({ name, share }, index) => {
+          const segment = bar.firstElementChild!.cloneNode() as HTMLElement;
+          segment.style.background = languageColor(name, index);
+          segment.style.inlineSize = `${share}%`;
+          return segment;
+        });
+        const items = data.map(({ name, share }, index) => {
+          const item = legend.firstElementChild!.cloneNode(true) as HTMLElement;
+          const [dot, label, value] = item.querySelectorAll('span');
+          dot.style.background = languageColor(name, index);
+          label.textContent = name;
+          value.textContent = `${share}%`;
+          return item;
+        });
+        bar.replaceChildren(...segments);
+        legend.replaceChildren(...items);
+      })
+      .catch(() => { /* Keep the public snapshot if the remote data is unavailable. */ });
+  }
+</script>

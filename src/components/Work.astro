@@ -1,11 +1,13 @@
 ---
 import { workGroups } from '../content/portfolio';
 import { sitePath } from '../lib/paths';
+import LanguageStats from './LanguageStats.astro';
 import ProjectDescription from './ProjectDescription.astro';
 ---
 
 <section class="page-section work-section" id="work" aria-labelledby="work-title">
   <h2 id="work-title">Stuff</h2>
+  <LanguageStats />
   <div data-work>
     <div class="work-tabs" role="tablist" aria-label="Project categories" hidden>
       {workGroups.map((group, index) => (
