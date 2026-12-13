@@ -6,9 +6,6 @@ const source = import.meta.env.PUBLIC_LANGUAGE_STATS_URL ?? 'https://raw.githubu
 ---
 
 <figure class="language-stats" data-language-stats={source} aria-labelledby="language-stats-title">
-  <figcaption class="language-stats-caption" id="language-stats-title" title="Share of code bytes reported by GitHub">
-    GitHub languages
-  </figcaption>
   <div class="language-stats-bar" aria-hidden="true" data-language-bar>
     {fallback.map(({ name, share }, index) => (
       <span style={`background:${languageColor(name, index)}; inline-size:${share}%`}></span>

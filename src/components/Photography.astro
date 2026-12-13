@@ -70,7 +70,7 @@ const collections = await Promise.all(photoCollections.map(async ({ name, photos
         <div class="photo-display" data-photo-display>
           <img alt="" data-full-photo draggable="false" />
         </div>
-        <figcaption class="photo-caption" data-photo-notes hidden>
+        <figcaption class="photo-caption" data-photo-notes tabindex="0" hidden>
           <strong data-frame-title hidden></strong>
           <p data-frame-caption hidden></p>
         </figcaption>
@@ -127,6 +127,7 @@ const collections = await Promise.all(photoCollections.map(async ({ name, photos
       caption.textContent = captionText;
       caption.hidden = !captionText;
       notes.hidden = !photo.title && !captionText;
+      notes.scrollTop = 0;
 
       if (slides.length > 1) new Image().src = slides[(current + 1) % slides.length].src;
     }

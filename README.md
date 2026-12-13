@@ -20,7 +20,7 @@ The default build uses `/` as its base path for [peopleig.github.io](https://peo
 
 ### GitHub language stats
 
-The Stuff chart combines GitHub's language-byte totals across repositories owned by `peopleig` and `tokio-drift`. The [refresh workflow](.github/workflows/language-stats.yml) checks daily and updates the chart on alternate UTC days without rebuilding the site. It publishes the top six language shares and an Other group as a JSON file on the `language-stats` branch.
+The Projects chart combines GitHub's language-byte totals across repositories owned by `peopleig` and `tokio-drift`. The [refresh workflow](.github/workflows/language-stats.yml) checks daily and updates the chart on alternate UTC days without rebuilding the site. It publishes the top six language shares and an Other group as a JSON file on the `language-stats` branch.
 
 1. [Create two fine-grained tokens](https://github.com/settings/personal-access-tokens/new). Set the resource owner to `peopleig` for one and `tokio-drift` for the other. Choose **All repositories** for each owner and keep repository permissions at **Metadata: Read-only**. If the organization requires approval, approve the `tokio-drift` token before running the sync.
 2. Add them as Actions repository secrets named `PEOPLEIG_LANGUAGE_TOKEN` and `TOKIO_DRIFT_LANGUAGE_TOKEN` in the portfolio repo.
