@@ -234,14 +234,48 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.07; text-wrap: balance; }
 :root[data-theme='dark'] .theme-tooltip { background: #000; color: #fff; }
 
 @media (hover: hover) and (pointer: fine) {
-  :is(.site-header nav a, .piece-entry, .project-links a, .icon-link):hover {
-    background: #000;
-    color: #fff;
+  :is(.site-header nav a, .piece-entry, .project-links a, .icon-link):hover,
+  .collection-link:hover .collection-title {
+    background: var(--selection-background);
+    color: var(--selection-ink);
+  }
+
+  :is(.piece-entry, .project-links a, .icon-link):hover {
     box-shadow: -3px -1px var(--glitch-red), 3px 1px var(--glitch-blue);
     text-shadow: -1px 0 var(--glitch-red), 1px 0 var(--glitch-blue);
   }
 
-  :root[data-theme='dark'] :is(.site-header nav a, .piece-entry, .project-links a, .icon-link):hover { background: #fff; color: #000; }
+  :is(.site-header nav a:hover, .collection-link:hover .collection-title) {
+    --halftone-pink: #ff3573;
+    --halftone-cyan: #31c9e9;
+    position: relative;
+    isolation: isolate;
+    text-shadow: -.5px 0 var(--halftone-pink), .5px 0 var(--halftone-cyan);
+  }
+
+  :is(.site-header nav a:hover, .collection-link:hover .collection-title)::before,
+  :is(.site-header nav a:hover, .collection-link:hover .collection-title)::after {
+    position: absolute;
+    z-index: -1;
+    inline-size: 58%;
+    block-size: .78rem;
+    background: radial-gradient(circle, var(--halftone-dot) 1px, transparent 1.22px) 0 0 / 4px 4px;
+    clip-path: polygon(0 0, 100% 0, 82% 33%, 59% 33%, 44% 66%, 23% 66%, 12% 100%, 0 100%);
+    pointer-events: none;
+    content: '';
+  }
+
+  :is(.site-header nav a:hover, .collection-link:hover .collection-title)::before {
+    --halftone-dot: var(--halftone-pink);
+    inset: -.42rem auto auto -.31rem;
+  }
+
+  :is(.site-header nav a:hover, .collection-link:hover .collection-title)::after {
+    --halftone-dot: var(--halftone-cyan);
+    inset: auto -.31rem -.42rem auto;
+    transform: rotate(180deg);
+  }
+
   .site-menu-toggle:hover { background: var(--control-hover); }
 
   .theme-control:not([data-tooltip-dismissed]) .theme-toggle:focus-visible + .theme-tooltip,

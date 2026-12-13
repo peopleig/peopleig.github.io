@@ -32,12 +32,19 @@
 }
 
 .collection-meta { display: grid; gap: .12rem; min-width: 0; line-height: 1.35; }
-.collection-meta strong { font-size: clamp(.96rem, 1.8vw, 1.22rem); font-weight: 650; overflow-wrap: anywhere; }
+.collection-title {
+  justify-self: start;
+  max-inline-size: 100%;
+  margin-inline-start: -.25rem;
+  padding-inline: .25rem;
+  font-size: clamp(.96rem, 1.8vw, 1.22rem);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
 .collection-meta > span, .collection-arrow { color: var(--muted); font-size: .8rem; }
 .collection-link:focus-visible .collection-arrow { color: var(--ink); }
 
 @media (hover: hover) and (pointer: fine) {
-  .collection-link:hover .collection-meta strong { text-decoration: underline; }
   .collection-link:hover .collection-arrow { color: var(--ink); }
 }
 

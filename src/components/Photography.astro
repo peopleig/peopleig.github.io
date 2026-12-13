@@ -46,7 +46,7 @@ const collections = await Promise.all(photoCollections.map(async ({ name, photos
             />
           </span>
           <span class="collection-meta">
-            <strong>{name}</strong>
+            <strong class="collection-title">{name}</strong>
             <span>{size} {size === 1 ? 'photo' : 'photos'}</span>
           </span>
           <span class="collection-arrow" aria-hidden="true">→</span>
