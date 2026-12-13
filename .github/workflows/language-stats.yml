@@ -1,0 +1,66 @@
+name: Refresh language stats
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: portfolio-language-stats
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check the two-day cadence
+        id: cadence
+        run: |
+          utc_day=$(( $(date -u +%s) / 86400 ))
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] || (( utc_day % 2 == 0 )); then
+            echo 'refresh=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        if: steps.cadence.outputs.refresh == 'true'
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        if: steps.cadence.outputs.refresh == 'true'
+        with:
+          node-version: '22'
+
+      - name: Collect public and private language shares
+        if: steps.cadence.outputs.refresh == 'true'
+        env:
+          PEOPLEIG_LANGUAGE_TOKEN: ${{ secrets.PEOPLEIG_LANGUAGE_TOKEN }}
+          TOKIO_DRIFT_LANGUAGE_TOKEN: ${{ secrets.TOKIO_DRIFT_LANGUAGE_TOKEN }}
+        run: node scripts/sync-language-stats.mjs "$RUNNER_TEMP/language-stats.json"
+
+      - name: Publish the aggregate to the data branch
+        if: steps.cadence.outputs.refresh == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          if git ls-remote --exit-code --heads origin refs/heads/language-stats > /dev/null; then
+            git fetch --depth=1 origin refs/heads/language-stats
+            git switch --detach FETCH_HEAD
+          else
+            status=$?
+            if [[ "$status" != 2 ]]; then exit "$status"; fi
+            git switch --orphan language-stats
+          fi
+
+          cp "$RUNNER_TEMP/language-stats.json" language-stats.json
+          git add -- language-stats.json
+          if git diff --cached --quiet; then exit 0; fi
+
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Refresh aggregate language stats'
+          git push origin HEAD:refs/heads/language-stats
