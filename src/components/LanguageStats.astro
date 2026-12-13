@@ -2,7 +2,7 @@
 import fallback from '../content/public-language-stats.json';
 import { languageColor } from '../lib/language-stats';
 
-const source = import.meta.env.PUBLIC_LANGUAGE_STATS_URL ?? 'https://raw.githubusercontent.com/peopleig/portfolio-v2/language-stats/language-stats.json';
+const source = import.meta.env.PUBLIC_LANGUAGE_STATS_URL ?? 'https://raw.githubusercontent.com/peopleig/peopleig.github.io/language-stats/language-stats.json';
 ---
 
 <figure class="language-stats" data-language-stats={source} aria-labelledby="language-stats-title">

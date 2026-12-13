@@ -16,7 +16,7 @@ The intro and homepage layout are in `src/pages/index.astro`.
 Projects and the reading list are in `src/content/portfolio.ts`. Photo metadata is in `src/content/photography.ts`.  
 Add or edit the Markdown files in `src/pages/writing/` to update the writing section.  
 
-The default build uses `/` as its base path. To build for `https://peopleig.github.io/portfolio-v2/`, run `PORTFOLIO_BASE=/portfolio-v2 npm run build`. Use `PORTFOLIO_BASE=/portfolio-v2 npm run preview` to preview that build locally.
+The default build uses `/` as its base path for [peopleig.github.io](https://peopleig.github.io/). The [Pages workflow](.github/workflows/deploy.yml) builds and publishes the site when changes reach `main`.
 
 ### GitHub language stats
 
