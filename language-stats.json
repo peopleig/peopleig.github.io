@@ -1,30 +1,30 @@
 [
   {
-    "name": "Go",
-    "share": 22.3
-  },
-  {
-    "name": "TypeScript",
-    "share": 19.3
+    "name": "Rust",
+    "share": 25.9
   },
   {
     "name": "Python",
-    "share": 14.5
+    "share": 18.7
   },
   {
-    "name": "JavaScript",
-    "share": 11.5
+    "name": "MDX",
+    "share": 18.2
   },
   {
-    "name": "Rust",
-    "share": 9.6
+    "name": "TypeScript",
+    "share": 12.1
   },
   {
-    "name": "C++",
-    "share": 8.3
+    "name": "Go",
+    "share": 7.4
+  },
+  {
+    "name": "Svelte",
+    "share": 5.2
   },
   {
     "name": "Other",
-    "share": 14.5
+    "share": 12.5
   }
 ]
