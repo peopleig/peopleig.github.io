@@ -34,7 +34,7 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Collect public and private language shares
+      - name: Collect language shares from repositories excluding forks
         if: steps.cadence.outputs.refresh == 'true'
         env:
           PEOPLEIG_LANGUAGE_TOKEN: ${{ secrets.PEOPLEIG_LANGUAGE_TOKEN }}

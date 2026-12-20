@@ -53,7 +53,8 @@ async function collect() {
   for (const source of sources) {
     const repositories = await listRepositories(source, source.token);
     for (const repo of repositories) {
-      if (counted.has(repo.id)) continue;
+      sawPrivate ||= repo.private === true;
+      if (repo.fork || counted.has(repo.id)) continue;
       const url = new URL(`/repos/${source.owner}/${encodeURIComponent(repo.name)}/languages`, 'https://api.github.com');
       const languages = await readGitHub(url, source.token, `Reading ${source.owner} language data`);
       if (!languages || typeof languages !== 'object' || Array.isArray(languages)) {
@@ -65,7 +66,6 @@ async function collect() {
         totals.set(name, (totals.get(name) ?? 0) + bytes);
       }
       counted.add(repo.id);
-      sawPrivate ||= repo.private === true;
     }
   }
 
